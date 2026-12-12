@@ -1,0 +1,19 @@
+<launch>
+  <!-- Lanza TODOS los nodos ROS1 del juego UMBRAL.
+       info_user_node pide los datos por teclado (input), así que se abre en su propia terminal:
+         terminal por defecto: xterm -e     (sudo apt install xterm)
+         otra terminal:        roslaunch robot_info robot_info.launch terminal:="gnome-terminal -"
+         sin terminal nueva:   roslaunch robot_info robot_info.launch terminal:=""   (el prompt aparecería mezclado con los logs) -->
+  <arg name="terminal" default="xterm -e"/>
+  <!-- Parámetro change_player_color de game_node: 1 rojo, 2 púrpura, 3 azul -->
+  <arg name="player_color" default="2"/>
+
+  <node pkg="robot_info" type="game_node.py" name="game_node" output="screen">
+    <!-- parámetros privados: /game_node/change_player_color (user_name y screen_param los crea el propio nodo) -->
+    <param name="change_player_color" type="int" value="$(arg player_color)"/>
+  </node>
+  <node pkg="robot_info" type="result_node.py" name="result_game_node" output="screen"/>
+  <node pkg="robot_info" type="control_node.py" name="control_node" output="screen"/>
+  <node pkg="robot_info" type="info_user_node.py" name="info_user_node" output="screen"
+        launch-prefix="$(arg terminal)"/>
+</launch>

@@ -1,0 +1,8 @@
+build/
+devel/
+install/
+log/
+__pycache__/
+*.pyc
+catkin_ws/src/CMakeLists.txt
+*:Zone.Identifier

@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>robot_info</name>
+  <version>1.0.0</version>
+  <description>UMBRAL controlado mediante nodos ROS1: info_user_node, game_node, control_node y result_game_node.</description>
+
+  <maintainer email="you@example.com">UMBRAL team</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <depend>rospy</depend>
+  <depend>std_msgs</depend>
+  <depend>robotinfo_msgs</depend>
+  <!-- pygame >= 2.1 NO se declara aquí: la versión de apt (1.9) es demasiado antigua.
+       Se instala con pip: pip3 install "pygame>=2.1"  (véase el README) -->
+</package>

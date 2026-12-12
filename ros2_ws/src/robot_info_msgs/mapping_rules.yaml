@@ -1,0 +1,5 @@
+# El paquete ROS1 se llama robotinfo_msgs y el ROS2 robot_info_msgs: este fichero los empareja.
+# Los mensajes y servicios tienen el mismo nombre en ambos lados, así que basta con el mapeo de paquete.
+-
+  ros1_package_name: 'robotinfo_msgs'
+  ros2_package_name: 'robot_info_msgs'
